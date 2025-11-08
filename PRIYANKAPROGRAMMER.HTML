@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming </title>
+
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>C Programming</h1>
+               
+            </div>
+
+            
+            <div class="category+-tabs">
+                <div class="tabs-container">
+                    <button class="category-tab active" data-category="all" onclick="filterByCategory('all')">
+                        All (1-104)
+                    </button>
+                    <button class="category-tab" data-category="basics" onclick="filterByCategory('basics')">
+                        Basics (1-25)
+                    </button>
+                    <button class="category-tab" data-category="conditionals" onclick="filterByCategory('conditionals')">
+                        Conditionals (26-48)
+                    </button>
+                    <button class="category-tab" data-category="loops" onclick="filterByCategory('loops')">
+                        Loops (49-77)
+                    </button>
+                    <button class="category-tab" data-category="matrix" onclick="filterByCategory('matrix')">
+                        Matrix (78-83)
+                    </button>
+                    <button class="category-tab" data-category="arrays" onclick="filterByCategory('arrays')">
+                        Arrays (84-96)
+                    </button>
+                    <button class="category-tab" data-category="strings" onclick="filterByCategory('strings')">
+                        Strings (97-100)
+                    </button>
+                    <button class="category-tab" data-category="structures" onclick="filterByCategory('structures')">
+                        Structures (101-104)
+                    </button>
+                </div>
+            </div>
+
+            <div class="category-info" id="categoryInfo">
+                <strong>All Questions</strong>
+                Showing all  C program questions
+            </div>
+
+            <div class="questions-list" id="questionsList"></div>
+        </div>
+
+        <div class="content-area" id="contentArea">
+            <div class="welcome">
+                <h1>I'm Roll No. 4263/25</h1>
+                <p>This is my C programming site.....</p>
+                <h2>Welcome to C Programming!</h2>
+                <p>Select a category tab and choose a question to view the program and output</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        const categories = {
+            all: { range: [1, 104], name: "All Questions", desc: "Showing all 104 C programming questions" },
+            basics: { range: [1, 25], name: "Basics", desc: "I/O operations and simple programs" },
+            conditionals: { range: [26, 48], name: "Conditionals", desc: "Decision making statements" },
+            loops: { range: [49, 77], name: "Loops", desc: "Loop structures and patterns" },
+            matrix: { range: [78, 83], name: "Matrix", desc: "2D array operations" },
+            arrays: { range: [84, 96], name: "Arrays", desc: "Array manipulations" },
+            strings: { range: [97, 100], name: "Strings", desc: "String operations" },
+            structures: { range: [101, 104], name: "Structures", desc: "Advanced data structures" }
+        };
+
+        const programs = {
+            1: {
+                title: "Question 1 - Print a message",
+                description: "My First C program",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    printf(\"today i made my first program in c\");\n    getch();\n}",
+                output: "today i made my first program in c"
+            },
+            2: {
+                title: "Question 2 - Read and Display a Character",
+                description: "Program to read a character from user input and display it",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    clrscr();\n    printf(\"enter a character: \");\n    scanf(\"%c\",&ch);\n    printf(\"character is %c\\n\", ch);\n    getch();\n}",
+                output: "enter a character: A\ncharacter is A"
+            },
+            3: {
+                title: "Question 3 - Read 4 characters",
+                description: "Program to read 4 characters and display each on a separate line",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch1, ch2, ch3, ch4;\n    clrscr();\n    printf(\"enter 4 characters: \");\n    scanf(\"%c%c%c%c\", &ch1, &ch2, &ch3, &ch4);\n    printf(\"%c\\n%c\\n%c\\n%c\\n\", ch1, ch2, ch3, ch4);\n    getch();\n}",
+                output: "enter 4 characters: ABCD\nA\nB\nC\nD"
+            },
+4: {
+                title: "Question 4 - Print name at center",
+                description: "Program to print name at center of the first line",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    clrscr();\n    printf(\"\\t\\t\\tpriyanka\\n\");\n    getch();\n}",
+                output: "                priyanka"
+            },
+            5: {
+                title: "Question 5 - Store and print single quote",
+                description: "Program to store and print single quote",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char quote = '\\'';\n    clrscr();\n    printf(\"Single quote: %c\\n\", quote);\n    getch();\n}",
+                output: "Single quote: '"
+            },
+            6: {
+                title: "Question 6 - Blink name 5 times",
+                description: "Program to print name that blinks 5 times",
+                code: "#include<stdio.h>\n#include<conio.h>\n#include<dos.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    for(i=0; i<5; i++)\n    {\n        printf(\"John Doe\\n\");\n        delay(500);\n        clrscr();\n        delay(500);\n    }\n    getch();\n}",
+                output: "John Doe\n(screen clears and repeats 5 times)"
+            },
+            7: {
+                title: "Question 7 - Print name at center",
+                description: "Program to print name at center of first line",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    clrscr();\n    printf(\"\\t\\t\\tJohn Doe\\n\");\n    getch();\n}",
+                output: "                John Doe"
+            },
+            8: {
+                title: "Question 8 - Display with delay",
+                description: "Program to display message with 5 second delay",
+                code: "#include<stdio.h>\n#include<conio.h>\n#include<dos.h>\nvoid main()\n{\n    clrscr();\n    printf(\"hello,welcome to c\");\n    delay(5000);\n}",
+                output: "hello,welcome to c\n(wait 5 seconds)"
+            },
+            9: {
+                title: "Question 9 - Print name at center of page",
+                description: "Program to print name at center of page",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    for(i=0; i<12; i++)\n        printf(\"\\n\");\n    printf(\"\\t\\t\\tpriyanka\\n\");\n    getch();\n}",
+                output: "(12 newlines)\n                priyanka"
+            },
+            10: {
+                title: "Question 10 - Store and print single quote",
+                description: "Program to store and print single quote",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char quote = '\\'';\n    clrscr();\n    printf(\"Single quote: %c\\n\", quote);\n    getch();\n}",
+                output: "Single quote: '"
+            },
+            11: {
+                title: "Question 11 - Blink name 5 times",
+                description: "Program to print name that blinks 5 times",
+                code: "#include<stdio.h>\n#include<conio.h>\n#include<dos.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    for(i=0; i<5; i++)\n    {\n        printf(\"priyanka\\n\");\n        delay(500);\n        clrscr();\n        delay(500);\n    }\n    getch();\n}",
+                output: "John Doe\n(screen clears and repeats 5 times)"
+            },
+            12: {
+                title: "Question 12 - Password input with asterisks",
+                description: "Program to enter password and display as asterisks",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    int i=0;\n    clrscr();\n    printf(\"Enter password: \");\n    while((ch=getch())!='\\r')\n    {\n        printf(\"*\");\n        i++;\n    }\n    printf(\"\\n\");\n    getch();\n}",
+                output: "Enter password: ******"
+            },
+            13: {
+                title: "Question 13 - ASCII values of two characters",
+                description: "Program to enter two characters and print their ASCII values",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch1, ch2;\n    clrscr();\n    printf(\"Enter two characters: \");\n    scanf(\"%c%c\", &ch1, &ch2);\n    printf(\"ASCII of %c is %d\\n\", ch1, ch1);\n    printf(\"ASCII of %c is %d\\n\", ch2, ch2);\n    getch();\n}",
+                output: "Enter two characters: AB\nASCII of A is 65\nASCII of B is 66"
+            },
+            14: {
+                title: "Question 14 - Print all ASCII characters",
+                description: "Program to print all ASCII characters from 0 to 127",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    for(i=0; i<=127; i++)\n    {\n        printf(\"%c \", i);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+                output: "! \" # $ % & ' ( ) * + , - . / 0 1 2 3 ... (all ASCII chars)"
+            },
+            15: {
+                title: "Question 15 - Pre-increment example",
+                description: "Program to demonstrate pre-increment operator",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a = 5;\n    clrscr();\n    printf(\"Original value: %d\\n\", a);\n    printf(\"After pre-increment: %d\\n\", ++a);\n    getch();\n}",
+                output: "Original value: 5\nAfter pre-increment: 6"
+            },
+            16: {
+                title: "Question 16 - Post-increment example",
+                description: "Program to demonstrate post-increment operator",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a = 5;\n    clrscr();\n    printf(\"Original value: %d\\n\", a);\n    printf(\"After post-increment: %d\\n\", a++);\n    printf(\"Value after operation: %d\\n\", a);\n    getch();\n}",
+                output: "Original value: 5\nAfter post-increment: 5\nValue after operation: 6"
+            },
+            17: {
+                title: "Question 17 - Pre-decrement example",
+                description: "Program to demonstrate pre-decrement operator",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a = 5;\n    clrscr();\n    printf(\"Original value: %d\\n\", a);\n    printf(\"After pre-decrement: %d\\n\", --a);\n    getch();\n}",
+                output: "Original value: 5\nAfter pre-decrement: 4"
+            },
+            18: {
+                title: "Question 18 - Post-decrement example",
+                description: "Program to demonstrate post-decrement operator",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int x=5;\n    int y=x--;\n    clrscr();\n    printf(\"THE VALUE OF X: %d\\n\",x);\n    printf(\"THE VALUE OF Y: %d\\n\",y);\n    getch();\n}",
+                output: "THE VALUE OF X: 4\nTHE VALUE OF Y: 5"
+            },
+            19: {
+                title: "Question 19 - Arithmetic operations",
+                description: "Program to perform all arithmetic operations",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num1,num2,sum;\n    clrscr();\n    printf(\"Enter first number:\");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number:\");\n    scanf(\"%d\",&num2);\n    sum=num1+num2;\n    printf(\"ADDITION %d\\n\",sum);\n    printf(\"Enter first number:\");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number:\");\n    scanf(\"%d\",&num2);\n    sum=num1-num2;\n    printf(\"SUBTRACT %d\\n\",sum);\n    printf(\"Enter first number:\");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number:\");\n    scanf(\"%d\",&num2);\n    sum=num1*num2;\n    printf(\"MULTIPLE %d\\n\",sum);\n    printf(\"Enter first number:\");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number:\");\n    scanf(\"%d\",&num2);\n    sum=num1/num2;\n    printf(\"DIVISION %d\\n\",sum);\n    printf(\"Enter first number:\");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number:\");\n    scanf(\"%d\",&num2);\n    sum=num1%num2;\n    printf(\"REMAINDER %d\\n\",sum);\n}",
+                output: "Enter first number:5\nEnter second number:3\nADDITION 8\nEnter first number:9\nEnter second number:4\nSUBTRACT 5\nEnter first number:6\nEnter second number:2\nMULTIPLE 12\nEnter first number:8\nEnter second number:2\nDIVISION 4\nEnter first number:10\nEnter second number:3\nREMAINDER 1"
+            },
+            20: {
+                title: "Question 20 - Print last digit of number",
+                description: "Program to print last digit of a number",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"enter a number:\");\n    scanf(\"%d\",&num);\n    printf(\"Last Digit : %d\\n\",num%10);\n}",
+                output: "enter a number:1234\nLast Digit : 4"
+            },
+            21: {
+                title: "Question 21 - Print decimal part",
+                description: "Program to print right side of decimal point",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    float num;\n    int intpart;\n    float fracpart;\n    clrscr();\n    printf(\"Enter a Decimal number:\");\n    scanf(\"%f\",&num);\n    intpart=(int)num;\n    fracpart=num-intpart;\n    int rightside=(int)(fracpart*1000000);\n    while(rightside%10==0&&rightside!=0)\n        rightside/=10;\n    printf(\"Right-hand side: %d\\n\",rightside);\n}",
+                output: "Enter a Decimal number: 45.678\nRight-hand side: 678"
+            },
+            22: {
+                title: "Question 22 - Calculate cube",
+                description: "Program to calculate cube of a number",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number:\");\n    scanf(\"%d\",&num);\n    int cube=num*num*num;\n    printf(\"Cube of %d is : %d\\n\",num,cube);\n}",
+                output: "Enter a number:5\nCube of 5 is : 125"
+            },
+            23: {
+                title: "Question 23 - Round float number",
+                description: "Program to round a float number",
+                code: "#include<stdio.h>\n#include<conio.h>\n#include<math.h>\nvoid main()\n{\n    double num;\n    clrscr();\n    printf(\"Enter a number:\");\n    scanf(\"%lf\",&num);\n    double rounded_num= round(num);\n    printf(\"Rounded number: %.0lf\\n\",rounded_num);\n}",
+                output: "Enter a number:4.6\nRounded number: 5"
+            },
+            24: {
+                title: "Question 24 - Convert lowercase to uppercase",
+                description: "Program to convert lowercase to uppercase character",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    clrscr();\n    printf(\"Enter a lower case character:\");\n    scanf(\"%c\",&ch);\n    if(ch>='a'&&ch<='z')\n    {\n        printf(\"Upper case character: %c\\n\",ch-32);\n    }\n    else\n        printf(\"Invalid input\\n\");\n}",
+                output: "Enter a lower case character: m\nUpper case character: M"
+            },
+            25: {
+                title: "Question 25 - Calculate average marks",
+                description: "Program to calculate average of student marks",
+                code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    float marks[5], sum=0, avg;\n    int i;\n    clrscr();\n    printf(\"Enter marks of 5 subjects:\\n\");\n    for(i=0; i<5; i++)\n    {\n        printf(\"Subject %d: \",i+1);\n        scanf(\"%f\",&marks[i]);\n        sum += marks[i];\n    }\n    avg = sum/5;\n    printf(\"Average marks: %.2f\\n\",avg);\n    getch();\n}",
+                output: "Enter marks of 5 subjects:\nSubject 1: 85\nSubject 2: 90\nSubject 3: 78\nSubject 4: 92\nSubject 5: 88\nAverage marks: 86.60"
+            },
+26: {
+    title: "Question 26 - Check positive, negative or zero",
+    description: "Program to check if number is positive, negative or zero",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num > 0)\n        printf(\"%d is POSITIVE\\n\",num);\n    else if(num < 0)\n        printf(\"%d is NEGATIVE\\n\",num);\n    else\n        printf(\"Number is ZERO\\n\");\n    getch();\n}",
+    output: "Enter a number: 15\n15 is POSITIVE"
+},
+27: {
+    title: "Question 27 - Check odd or even",
+    description: "Program to check if number is odd or even",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num % 2 == 0)\n        printf(\"%d is EVEN\\n\",num);\n    else\n        printf(\"%d is ODD\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 24\n24 is EVEN"
+},
+28: {
+    title: "Question 28 - Check number of digits",
+    description: "Program to check if number is 1, 2, 3, 4 or 5 digit",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num >= -9 && num <= 9)\n        printf(\"1 digit number\\n\");\n    else if(num >= -99 && num <= 99)\n        printf(\"2 digit number\\n\");\n    else if(num >= -999 && num <= 999)\n        printf(\"3 digit number\\n\");\n    else if(num >= -9999 && num <= 9999)\n        printf(\"4 digit number\\n\");\n    else if(num >= -99999 && num <= 99999)\n        printf(\"5 digit number\\n\");\n    else\n        printf(\"Number is more than 5 digits\\n\");\n    getch();\n}",
+    output: "Enter a number: 456\n3 digit number"
+},
+29: {
+    title: "Question 29 - Grade calculation",
+    description: "Program to calculate grade based on marks",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int marks;\n    clrscr();\n    printf(\"Enter marks: \");\n    scanf(\"%d\",&marks);\n    if(marks >= 0 && marks < 40)\n        printf(\"FAIL\\n\");\n    else if(marks >= 40 && marks < 60)\n        printf(\"C Grade\\n\");\n    else if(marks >= 60 && marks < 80)\n        printf(\"B Grade\\n\");\n    else if(marks >= 80 && marks <= 100)\n        printf(\"A Grade\\n\");\n    else\n        printf(\"Invalid marks\\n\");\n    getch();\n}",
+    output: "Enter marks: 75\nB Grade"
+},
+30: {
+    title: "Question 30 - Check if number is decimal",
+    description: "Program to check if entered number is decimal",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    float num;\n    int intpart;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%f\",&num);\n    intpart = (int)num;\n    if(num == intpart)\n        printf(\"Not a decimal number\\n\");\n    else\n        printf(\"It is a decimal number\\n\");\n    getch();\n}",
+    output: "Enter a number: 45.67\nIt is a decimal number"
+},
+31: {
+    title: "Question 31 - Convert sign of number",
+    description: "Program to convert positive to negative and vice versa",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    num = -num;\n    printf(\"Converted number: %d\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 25\nConverted number: -25"
+},
+32: {
+    title: "Question 32 - Check if character is alphabet",
+    description: "Program to check if character is an alphabet",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    clrscr();\n    printf(\"Enter a character: \");\n    scanf(\"%c\",&ch);\n    if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))\n        printf(\"%c is an ALPHABET\\n\",ch);\n    else\n        printf(\"%c is NOT an alphabet\\n\",ch);\n    getch();\n}",
+    output: "Enter a character: M\nM is an ALPHABET"
+},
+33: {
+    title: "Question 33 - Square or increment number",
+    description: "Program to square negative or increment positive 20 times",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, result;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num < 0)\n    {\n        result = num * num;\n        printf(\"Square: %d\\n\",result);\n    }\n    else\n    {\n        result = num + 20;\n        printf(\"After incrementing 20 times: %d\\n\",result);\n    }\n    getch();\n}",
+    output: "Enter a number: -5\nSquare: 25"
+},
+34: {
+    title: "Question 34 - Find cube of number",
+    description: "Program to find cube of positive or negative number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, cube;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    cube = num * num * num;\n    if(num < 0)\n        printf(\"Number is negative, Cube: %d\\n\",cube);\n    else\n        printf(\"Number is positive, Cube: %d\\n\",cube);\n    getch();\n}",
+    output: "Enter a number: 4\nNumber is positive, Cube: 64"
+},
+35: {
+    title: "Question 35 - Find greater of two numbers",
+    description: "Program to find greater between two numbers",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num1, num2;\n    clrscr();\n    printf(\"Enter first number: \");\n    scanf(\"%d\",&num1);\n    printf(\"Enter second number: \");\n    scanf(\"%d\",&num2);\n    if(num1 > num2)\n        printf(\"%d is greater\\n\",num1);\n    else if(num2 > num1)\n        printf(\"%d is greater\\n\",num2);\n    else\n        printf(\"Both numbers are equal\\n\");\n    getch();\n}",
+    output: "Enter first number: 45\nEnter second number: 32\n45 is greater"
+},
+36: {
+    title: "Question 36 - Check divisibility by 4",
+    description: "Program to check if number is divisible by 4",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num % 4 == 0)\n        printf(\"%d is divisible by 4\\n\",num);\n    else\n        printf(\"%d is NOT divisible by 4\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 20\n20 is divisible by 4"
+},
+37: {
+    title: "Question 37 - Check if four characters are equal",
+    description: "Program to check if four characters are equal",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch1, ch2, ch3, ch4;\n    clrscr();\n    printf(\"Enter 4 characters: \");\n    scanf(\"%c%c%c%c\",&ch1,&ch2,&ch3,&ch4);\n    if(ch1 == ch2 && ch2 == ch3 && ch3 == ch4)\n        printf(\"All characters are EQUAL\\n\");\n    else\n        printf(\"Characters are NOT equal\\n\");\n    getch();\n}",
+    output: "Enter 4 characters: AAAA\nAll characters are EQUAL"
+},
+38: {
+    title: "Question 38 - Find greatest of three numbers",
+    description: "Program to find greatest among three numbers",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num1, num2, num3;\n    clrscr();\n    printf(\"Enter three numbers: \");\n    scanf(\"%d%d%d\",&num1,&num2,&num3);\n    if(num1 >= num2 && num1 >= num3)\n        printf(\"%d is greatest\\n\",num1);\n    else if(num2 >= num1 && num2 >= num3)\n        printf(\"%d is greatest\\n\",num2);\n    else\n        printf(\"%d is greatest\\n\",num3);\n    getch();\n}",
+    output: "Enter three numbers: 45 78 32\n78 is greatest"
+},
+39: {
+    title: "Question 39 - Print month by days",
+    description: "Program to print months based on number of days",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int days;\n    clrscr();\n    printf(\"Enter days (28/29/30/31): \");\n    scanf(\"%d\",&days);\n    if(days == 30)\n        printf(\"Months: April, June, September, November\\n\");\n    else if(days == 31)\n        printf(\"Months: January, March, May, July, August, October, December\\n\");\n    else if(days == 28 || days == 29)\n        printf(\"Month: February\\n\");\n    else\n        printf(\"Invalid input\\n\");\n    getch();\n}",
+    output: "Enter days (28/29/30/31): 31\nMonths: January, March, May, July, August, October, December"
+},
+40: {
+    title: "Question 40 - Print digit in words",
+    description: "Program to print one digit number in words",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a single digit (0-9): \");\n    scanf(\"%d\",&num);\n    if(num == 0) printf(\"ZERO\\n\");\n    else if(num == 1) printf(\"ONE\\n\");\n    else if(num == 2) printf(\"TWO\\n\");\n    else if(num == 3) printf(\"THREE\\n\");\n    else if(num == 4) printf(\"FOUR\\n\");\n    else if(num == 5) printf(\"FIVE\\n\");\n    else if(num == 6) printf(\"SIX\\n\");\n    else if(num == 7) printf(\"SEVEN\\n\");\n    else if(num == 8) printf(\"EIGHT\\n\");\n    else if(num == 9) printf(\"NINE\\n\");\n    else printf(\"Invalid input\\n\");\n    getch();\n}",
+    output: "Enter a single digit (0-9): 7\nSEVEN"
+},
+41: {
+    title: "Question 41 - Check if characters are same",
+    description: "Program to check if two characters are same and find difference",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch1, ch2;\n    int diff;\n    clrscr();\n    printf(\"Enter two characters: \");\n    scanf(\"%c%c\",&ch1,&ch2);\n    if(ch1 == ch2)\n        printf(\"Both characters are SAME\\n\");\n    else\n    {\n        diff = ch1 - ch2;\n        printf(\"Characters are different\\n\");\n        printf(\"Difference: %d\\n\",diff);\n    }\n    getch();\n}",
+    output: "Enter two characters: AB\nCharacters are different\nDifference: -1"
+},
+42: {
+    title: "Question 42 - Find greatest of three numbers",
+    description: "Program to find which is greater among three numbers",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a, b, c;\n    clrscr();\n    printf(\"Enter three numbers: \");\n    scanf(\"%d%d%d\",&a,&b,&c);\n    if(a >= b && a >= c)\n        printf(\"%d is the greatest\\n\",a);\n    else if(b >= a && b >= c)\n        printf(\"%d is the greatest\\n\",b);\n    else\n        printf(\"%d is the greatest\\n\",c);\n    getch();\n}",
+    output: "Enter three numbers: 15 42 28\n42 is the greatest"
+},
+43: {
+    title: "Question 43 - Print two digit number in words",
+    description: "Program to print two digit number in words",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, first, second;\n    char *digits[] = {\"zero\",\"one\",\"two\",\"three\",\"four\",\"five\",\"six\",\"seven\",\"eight\",\"nine\"};\n    clrscr();\n    printf(\"Enter a two digit number: \");\n    scanf(\"%d\",&num);\n    if(num >= 10 && num <= 99)\n    {\n        first = num / 10;\n        second = num % 10;\n        printf(\"%s %s\\n\",digits[first],digits[second]);\n    }\n    else\n        printf(\"Please enter a valid two digit number\\n\");\n    getch();\n}",
+    output: "Enter a two digit number: 56\nfive six"
+},
+44: {
+    title: "Question 44 - Check character type",
+    description: "Program to check if character is uppercase, lowercase, digit or special",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    clrscr();\n    printf(\"Enter a character: \");\n    scanf(\"%c\",&ch);\n    if(ch >= 'A' && ch <= 'Z')\n        printf(\"%c is UPPERCASE letter\\n\",ch);\n    else if(ch >= 'a' && ch <= 'z')\n        printf(\"%c is LOWERCASE letter\\n\",ch);\n    else if(ch >= '0' && ch <= '9')\n        printf(\"%c is a DIGIT\\n\",ch);\n    else\n        printf(\"%c is a SPECIAL character\\n\",ch);\n    getch();\n}",
+    output: "Enter a character: A\nA is UPPERCASE letter"
+},
+45: {
+    title: "Question 45 - Check leap year",
+    description: "Program to check if year is leap year or not",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int year;\n    clrscr();\n    printf(\"Enter a year: \");\n    scanf(\"%d\",&year);\n    if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))\n        printf(\"%d is a LEAP YEAR\\n\",year);\n    else\n        printf(\"%d is NOT a leap year\\n\",year);\n    getch();\n}",
+    output: "Enter a year: 2024\n2024 is a LEAP YEAR"
+},
+46: {
+    title: "Question 46 - Validate date",
+    description: "Program to check if date is valid",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int day, month, year, valid = 1;\n    clrscr();\n    printf(\"Enter date (DD MM YYYY): \");\n    scanf(\"%d%d%d\",&day,&month,&year);\n    if(year < 1 || month < 1 || month > 12 || day < 1)\n        valid = 0;\n    else if(month == 2)\n    {\n        if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))\n        {\n            if(day > 29) valid = 0;\n        }\n        else if(day > 28) valid = 0;\n    }\n    else if(month == 4 || month == 6 || month == 9 || month == 11)\n    {\n        if(day > 30) valid = 0;\n    }\n    else if(day > 31) valid = 0;\n    if(valid)\n        printf(\"Date is VALID\\n\");\n    else\n        printf(\"Date is INVALID\\n\");\n    getch();\n}",
+    output: "Enter date (DD MM YYYY): 29 02 2024\nDate is VALID"
+},
+47: {
+    title: "Question 47 - Calculate age difference",
+    description: "Program to find difference between current date and DOB",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int cday, cmonth, cyear, bday, bmonth, byear;\n    int age_year, age_month, age_day;\n    clrscr();\n    printf(\"Enter current date (DD MM YYYY): \");\n    scanf(\"%d%d%d\",&cday,&cmonth,&cyear);\n    printf(\"Enter birth date (DD MM YYYY): \");\n    scanf(\"%d%d%d\",&bday,&bmonth,&byear);\n    age_year = cyear - byear;\n    age_month = cmonth - bmonth;\n    age_day = cday - bday;\n    if(age_day < 0)\n    {\n        age_month--;\n        age_day += 30;\n    }\n    if(age_month < 0)\n    {\n        age_year--;\n        age_month += 12;\n    }\n    printf(\"Age: %d years, %d months, %d days\\n\",age_year,age_month,age_day);\n    getch();\n}",
+    output: "Enter current date (DD MM YYYY): 07 11 2025\nEnter birth date (DD MM YYYY): 15 05 2000\nAge: 25 years, 5 months, 22 days"
+},
+48: {
+    title: "Question 48 - Area and perimeter of rectangle",
+    description: "Program to calculate area and perimeter of rectangle",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    float length, width, area, perimeter;\n    clrscr();\n    printf(\"Enter length of rectangle: \");\n    scanf(\"%f\",&length);\n    printf(\"Enter width of rectangle: \");\n    scanf(\"%f\",&width);\n    area = length * width;\n    perimeter = 2 * (length + width);\n    printf(\"Area: %.2f\\n\",area);\n    printf(\"Perimeter: %.2f\\n\",perimeter);\n    getch();\n}",
+    output: "Enter length of rectangle: 10\nEnter width of rectangle: 5\nArea: 50.00\nPerimeter: 30.00"
+},
+49: {
+    title: "Question 49 - Multiple arithmetic operations",
+    description: "Program to perform 9 arithmetic operations repeatedly",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num1, num2, result;\n    clrscr();\n    printf(\"Operation 1 - Addition:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Sum: %d\\n\\n\",num1+num2);\n    printf(\"Operation 2 - Subtraction:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Difference: %d\\n\\n\",num1-num2);\n    printf(\"Operation 3 - Addition:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Sum: %d\\n\\n\",num1+num2);\n    printf(\"Operation 4 - Multiplication:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Product: %d\\n\\n\",num1*num2);\n    printf(\"Operation 5 - Subtraction:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Difference: %d\\n\\n\",num1-num2);\n    printf(\"Operation 6 - Multiplication:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Product: %d\\n\\n\",num1*num2);\n    printf(\"Operation 7 - Division:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Quotient: %d\\n\\n\",num1/num2);\n    printf(\"Operation 8 - Division:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Quotient: %d\\n\\n\",num1/num2);\n    printf(\"Operation 9 - Addition:\\n\");\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Sum: %d\\n\",num1+num2);\n    getch();\n}",
+    output: "Operation 1 - Addition:\nEnter two numbers: 5 3\nSum: 8\n...(repeats for all 9 operations)"
+},
+50: {
+    title: "Question 50 - Sum of 10 numbers",
+    description: "Program to add 10 numbers entered by user",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, sum = 0, i;\n    clrscr();\n    printf(\"Enter 10 numbers:\\n\");\n    for(i = 1; i <= 10; i++)\n    {\n        printf(\"Number %d: \",i);\n        scanf(\"%d\",&num);\n        sum += num;\n    }\n    printf(\"Sum of all numbers: %d\\n\",sum);\n    getch();\n}",
+    output: "Enter 10 numbers:\nNumber 1: 5\nNumber 2: 10\n...\nSum of all numbers: 85"
+},
+51: {
+    title: "Question 51 - Return array from function",
+    description: "Program to return an array from function",
+    code: "#include<stdio.h>\n#include<conio.h>\nint* getArray()\n{\n    static int arr[5] = {10, 20, 30, 40, 50};\n    return arr;\n}\nvoid main()\n{\n    int *ptr, i;\n    clrscr();\n    ptr = getArray();\n    printf(\"Array elements:\\n\");\n    for(i = 0; i < 5; i++)\n    {\n        printf(\"%d \",*(ptr + i));\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Array elements:\n10 20 30 40 50"
+},
+52: {
+    title: "Question 52 - Factorial using local/global variables",
+    description: "Program to find factorial using local and global variables",
+    code: "#include<stdio.h>\n#include<conio.h>\nint result = 1;\nint factorial(int n)\n{\n    int i;\n    for(i = 1; i <= n; i++)\n    {\n        result *= i;\n    }\n    return result;\n}\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    printf(\"Factorial of %d is: %d\\n\",num,factorial(num));\n    getch();\n}",
+    output: "Enter a number: 5\nFactorial of 5 is: 120"
+},
+53: {
+    title: "Question 53 - Swap using call by address",
+    description: "Program to swap two numbers using call by address",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid swap(int *a, int *b)\n{\n    int temp;\n    temp = *a;\n    *a = *b;\n    *b = temp;\n}\nvoid main()\n{\n    int num1, num2;\n    clrscr();\n    printf(\"Enter two numbers: \");\n    scanf(\"%d%d\",&num1,&num2);\n    printf(\"Before swap: num1=%d, num2=%d\\n\",num1,num2);\n    swap(&num1, &num2);\n    printf(\"After swap: num1=%d, num2=%d\\n\",num1,num2);\n    getch();\n}",
+    output: "Enter two numbers: 10 20\nBefore swap: num1=10, num2=20\nAfter swap: num1=20, num2=10"
+},
+54: {
+    title: "Question 54 - Power function",
+    description: "Program to find power of a number using function",
+    code: "#include<stdio.h>\n#include<conio.h>\nint power(int base, int exp)\n{\n    int result = 1, i;\n    for(i = 0; i < exp; i++)\n    {\n        result *= base;\n    }\n    return result;\n}\nvoid main()\n{\n    int base, exp;\n    clrscr();\n    printf(\"Enter base: \");\n    scanf(\"%d\",&base);\n    printf(\"Enter exponent: \");\n    scanf(\"%d\",&exp);\n    printf(\"%d^%d = %d\\n\",base,exp,power(base,exp));\n    getch();\n}",
+    output: "Enter base: 2\nEnter exponent: 5\n2^5 = 32"
+},
+55: {
+    title: "Question 55 - Cube function",
+    description: "Program to find cube using function",
+    code: "#include<stdio.h>\n#include<conio.h>\nint cube(int n)\n{\n    return n * n * n;\n}\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    printf(\"Cube of %d is: %d\\n\",num,cube(num));\n    getch();\n}",
+    output: "Enter a number: 4\nCube of 4 is: 64"
+},
+56: {
+    title: "Question 56 - Decimal to binary conversion",
+    description: "Program to convert decimal to binary",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, binary[32], i = 0, j;\n    clrscr();\n    printf(\"Enter a decimal number: \");\n    scanf(\"%d\",&num);\n    printf(\"Binary: \");\n    while(num > 0)\n    {\n        binary[i] = num % 2;\n        num = num / 2;\n        i++;\n    }\n    for(j = i - 1; j >= 0; j--)\n    {\n        printf(\"%d\",binary[j]);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter a decimal number: 10\nBinary: 1010"
+},
+57: {
+    title: "Question 57 - Check prime number",
+    description: "Program to check if number is prime",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, i, isPrime = 1;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    if(num <= 1)\n        isPrime = 0;\n    else\n    {\n        for(i = 2; i <= num/2; i++)\n        {\n            if(num % i == 0)\n            {\n                isPrime = 0;\n                break;\n            }\n        }\n    }\n    if(isPrime)\n        printf(\"%d is a PRIME number\\n\",num);\n    else\n        printf(\"%d is NOT a prime number\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 17\n17 is a PRIME number"
+},
+58: {
+    title: "Question 58 - Print all digits separately",
+    description: "Program to print all digits of a number in separate lines",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, digits[10], i = 0, j;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    while(num > 0)\n    {\n        digits[i] = num % 10;\n        num = num / 10;\n        i++;\n    }\n    printf(\"Digits:\\n\");\n    for(j = i - 1; j >= 0; j--)\n    {\n        printf(\"%d\\n\",digits[j]);\n    }\n    getch();\n}",
+    output: "Enter a number: 1234\nDigits:\n1\n2\n3\n4"
+},
+59: {
+    title: "Question 59 - Print name 100000 times",
+    description: "Program to print name 1 lakh times",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    long int i;\n    clrscr();\n    for(i = 1; i <= 100000; i++)\n    {\n        printf(\"Student Name\\n\");\n    }\n    printf(\"Printed 100000 times\\n\");\n    getch();\n}",
+    output: "Student Name\nStudent Name\n...(printed 100000 times)\nPrinted 100000 times"
+},
+60: {
+    title: "Question 60 - Print series 1 to 100000",
+    description: "Program to print series from 1 to 1 lakh",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    long int i;\n    clrscr();\n    for(i = 1; i <= 100000; i++)\n    {\n        printf(\"%ld \",i);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "1 2 3 4 5 6 ... 99999 100000"
+},
+61: {
+    title: "Question 61 - Print series from 1 to N",
+    description: "Program to print series from 1 to user entered number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, i;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    printf(\"Series: \");\n    for(i = 1; i <= num; i++)\n    {\n        printf(\"%d \",i);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter a number: 10\nSeries: 1 2 3 4 5 6 7 8 9 10"
+},
+62: {
+    title: "Question 62 - Print number 100 times",
+    description: "Program to print a number 100 times",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, i;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    for(i = 1; i <= 100; i++)\n    {\n        printf(\"%d \",num);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter a number: 5\n5 5 5 5 5 ... (100 times)"
+},
+63: {
+    title: "Question 63 - Print odd numbers 1 to 100",
+    description: "Program to print all odd numbers between 1 to 100",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    printf(\"Odd numbers from 1 to 100:\\n\");\n    for(i = 1; i <= 100; i += 2)\n    {\n        printf(\"%d \",i);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Odd numbers from 1 to 100:\n1 3 5 7 9 11 13 ... 97 99"
+},
+64: {
+    title: "Question 64 - Multiplication table of 4",
+    description: "Program to print table of 4 till 20",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    printf(\"Multiplication Table of 4:\\n\");\n    for(i = 1; i <= 20; i++)\n    {\n        printf(\"4 * %d = %d\\n\",i,4*i);\n    }\n    getch();\n}",
+    output: "Multiplication Table of 4:\n4 * 1 = 4\n4 * 2 = 8\n4 * 3 = 12\n...\n4 * 20 = 80"
+},
+65: {
+    title: "Question 65 - Reverse a number",
+    description: "Program to reverse a number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, reversed = 0, remainder;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    while(num != 0)\n    {\n        remainder = num % 10;\n        reversed = reversed * 10 + remainder;\n        num /= 10;\n    }\n    printf(\"Reversed number: %d\\n\",reversed);\n    getch();\n}",
+    output: "Enter a number: 1234\nReversed number: 4321"
+},
+66: {
+    title: "Question 66 - Calculator program",
+    description: "Program to perform calculator operations with menu",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int choice, num1, num2;\n    char cont;\n    clrscr();\n    do\n    {\n        printf(\"\\nCalculator Menu:\\n\");\n        printf(\"1. Addition\\n2. Subtraction\\n3. Multiplication\\n\");\n        printf(\"4. Division\\n5. Modulo\\nEnter choice (Q to quit): \");\n        scanf(\"%d\",&choice);\n        if(choice >= 1 && choice <= 5)\n        {\n            printf(\"Enter two numbers: \");\n            scanf(\"%d%d\",&num1,&num2);\n            if(choice == 1) printf(\"Result: %d\\n\",num1+num2);\n            else if(choice == 2) printf(\"Result: %d\\n\",num1-num2);\n            else if(choice == 3) printf(\"Result: %d\\n\",num1*num2);\n            else if(choice == 4) printf(\"Result: %d\\n\",num1/num2);\n            else if(choice == 5) printf(\"Result: %d\\n\",num1%num2);\n        }\n        else\n            printf(\"Invalid choice\\n\");\n        printf(\"Continue? (y/n): \");\n        scanf(\" %c\",&cont);\n    } while(cont == 'y' || cont == 'Y');\n    getch();\n}",
+    output: "Calculator Menu:\n1. Addition\n...\nEnter choice: 1\nEnter two numbers: 5 3\nResult: 8"
+},
+67: {
+    title: "Question 67 - Check palindrome number",
+    description: "Program to check if number is palindrome",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, original, reversed = 0, remainder;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    original = num;\n    while(num != 0)\n    {\n        remainder = num % 10;\n        reversed = reversed * 10 + remainder;\n        num /= 10;\n    }\n    if(original == reversed)\n        printf(\"%d is a PALINDROME\\n\",original);\n    else\n        printf(\"%d is NOT a palindrome\\n\",original);\n    getch();\n}",
+    output: "Enter a number: 121\n121 is a PALINDROME"
+},
+68: {
+    title: "Question 68 - Power calculation",
+    description: "Program to calculate base to the power exponent",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<math.h>\nvoid main()\n{\n    int base, power;\n    long int result = 1;\n    int i;\n    clrscr();\n    printf(\"Enter base: \");\n    scanf(\"%d\",&base);\n    printf(\"Enter power: \");\n    scanf(\"%d\",&power);\n    for(i = 0; i < power; i++)\n    {\n        result *= base;\n    }\n    printf(\"%d ^ %d = %ld\\n\",base,power,result);\n    getch();\n}",
+    output: "Enter base: 2\nEnter power: 8\n2 ^ 8 = 256"
+},
+69: {
+    title: "Question 69 - Print first digit",
+    description: "Program to print first digit of a number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    while(num >= 10)\n    {\n        num = num / 10;\n    }\n    printf(\"First digit: %d\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 5678\nFirst digit: 5"
+},
+70: {
+    title: "Question 70 - Sum from 0 to N",
+    description: "Program to calculate sum from 0 to user entered number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, sum = 0, i;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    for(i = 0; i <= num; i++)\n    {\n        sum += i;\n    }\n    printf(\"Sum from 0 to %d is: %d\\n\",num,sum);\n    getch();\n}",
+    output: "Enter a number: 10\nSum from 0 to 10 is: 55"
+},
+71: {
+    title: "Question 71 - Factorial of number",
+    description: "Program to find factorial of a number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int num, i;\n    long int factorial = 1;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    for(i = 1; i <= num; i++)\n    {\n        factorial *= i;\n    }\n    printf(\"Factorial of %d is: %ld\\n\",num,factorial);\n    getch();\n}",
+    output: "Enter a number: 5\nFactorial of 5 is: 120"
+},
+72: {
+    title: "Question 72 - Print range between two numbers",
+    description: "Program to print range from first number to second number",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int start, end, i;\n    clrscr();\n    printf(\"Enter starting number: \");\n    scanf(\"%d\",&start);\n    printf(\"Enter ending number: \");\n    scanf(\"%d\",&end);\n    printf(\"Range: \");\n    for(i = start; i <= end; i++)\n    {\n        printf(\"%d \",i);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter starting number: 5\nEnter ending number: 15\nRange: 5 6 7 8 9 10 11 12 13 14 15"
+},
+73: {
+    title: "Question 73 - Password input",
+    description: "Program to enter password with masking (max 20 characters)",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char password[21], ch;\n    int i = 0;\n    clrscr();\n    printf(\"Enter password (max 20 chars, Enter to finish):\\n\");\n    while(i < 20)\n    {\n        ch = getch();\n        if(ch == '\\r')\n            break;\n        password[i] = ch;\n        printf(\"*\");\n        i++;\n    }\n    password[i] = '\\0';\n    printf(\"\\nPassword entered successfully\\n\");\n    getch();\n}",
+    output: "Enter password (max 20 chars, Enter to finish):\n**********\nPassword entered successfully"
+},
+74: {
+    title: "Question 74 - Counting with delay",
+    description: "Program to print counting 1 to 100 with 1 second delay",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<dos.h>\nvoid main()\n{\n    int i;\n    clrscr();\n    printf(\"Counting 1 to 100 with 1 second delay:\\n\");\n    for(i = 1; i <= 100; i++)\n    {\n        printf(\"%d \",i);\n        delay(1000);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Counting 1 to 100 with 1 second delay:\n1 2 3 ... (with 1 second delay between each)"
+},
+75: {
+    title: "Question 75 - Fibonacci series",
+    description: "Program to print Fibonacci series up to 100",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int first = 0, second = 1, next;\n    clrscr();\n    printf(\"Fibonacci Series up to 100:\\n\");\n    printf(\"%d %d \",first,second);\n    next = first + second;\n    while(next <= 100)\n    {\n        printf(\"%d \",next);\n        first = second;\n        second = next;\n        next = first + second;\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Fibonacci Series up to 100:\n0 1 1 2 3 5 8 13 21 34 55 89"
+},
+76: {
+    title: "Question 76 - Check if character is alphabet",
+    description: "Program to check if entered character is alphabet",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    char ch;\n    clrscr();\n    printf(\"Enter a character: \");\n    scanf(\"%c\",&ch);\n    if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))\n        printf(\"%c is an ALPHABET\\n\",ch);\n    else\n        printf(\"%c is NOT an alphabet\\n\",ch);\n    getch();\n}",
+    output: "Enter a character: P\nP is an ALPHABET"
+},
+77: {
+    title: "Question 77 - Check Armstrong number",
+    description: "Program to check if number is Armstrong number",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<math.h>\nvoid main()\n{\n    int num, original, remainder, result = 0, n = 0;\n    clrscr();\n    printf(\"Enter a number: \");\n    scanf(\"%d\",&num);\n    original = num;\n    while(original != 0)\n    {\n        original /= 10;\n        n++;\n    }\n    original = num;\n    while(original != 0)\n    {\n        remainder = original % 10;\n        result += pow(remainder, n);\n        original /= 10;\n    }\n    if(result == num)\n        printf(\"%d is an ARMSTRONG number\\n\",num);\n    else\n        printf(\"%d is NOT an Armstrong number\\n\",num);\n    getch();\n}",
+    output: "Enter a number: 153\n153 is an ARMSTRONG number"
+},
+78: {
+    title: "Question 78 - Print pattern 11111",
+    description: "Program to print pattern of 1s",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int i, j;\n    clrscr();\n    printf(\"Pattern:\\n\");\n    for(i = 1; i <= 3; i++)\n    {\n        for(j = 1; j <= 5; j++)\n        {\n            printf(\"1\");\n        }\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Pattern:\n11111\n11111\n11111"
+},
+79: {
+    title: "Question 79 - Enter 4 numbers in matrix",
+    description: "Program to enter 4 numbers and display as 2x2 matrix",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int matrix[2][2], i, j;\n    clrscr();\n    printf(\"Enter 4 numbers for 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n        {\n            printf(\"Element [%d][%d]: \",i,j);\n            scanf(\"%d\",&matrix[i][j]);\n        }\n    }\n    printf(\"\\nMatrix:\\n\");\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n        {\n            printf(\"%d \",matrix[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Enter 4 numbers for 2x2 matrix:\nElement [0][0]: 1\nElement [0][1]: 2\nElement [1][0]: 3\nElement [1][1]: 4\n\nMatrix:\n1 2\n3 4"
+},
+80: {
+    title: "Question 80 - Matrix transpose",
+    description: "Program to transpose a matrix",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int matrix[3][3], transpose[3][3], i, j;\n    clrscr();\n    printf(\"Enter 3x3 matrix:\\n\");\n    for(i = 0; i < 3; i++)\n    {\n        for(j = 0; j < 3; j++)\n        {\n            scanf(\"%d\",&matrix[i][j]);\n        }\n    }\n    for(i = 0; i < 3; i++)\n    {\n        for(j = 0; j < 3; j++)\n        {\n            transpose[j][i] = matrix[i][j];\n        }\n    }\n    printf(\"\\nTranspose:\\n\");\n    for(i = 0; i < 3; i++)\n    {\n        for(j = 0; j < 3; j++)\n        {\n            printf(\"%d \",transpose[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Enter 3x3 matrix:\n1 2 3\n4 5 6\n7 8 9\n\nTranspose:\n1 4 7\n2 5 8\n3 6 9"
+},
+81: {
+    title: "Question 81 - Add two matrices",
+    description: "Program to add two matrices",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a[2][2], b[2][2], sum[2][2], i, j;\n    clrscr();\n    printf(\"Enter first 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&a[i][j]);\n    printf(\"Enter second 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&b[i][j]);\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            sum[i][j] = a[i][j] + b[i][j];\n    printf(\"\\nSum of matrices:\\n\");\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n            printf(\"%d \",sum[i][j]);\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Enter first 2x2 matrix:\n1 2 3 4\nEnter second 2x2 matrix:\n5 6 7 8\n\nSum:\n6 8\n10 12"
+},
+82: {
+    title: "Question 82 - Subtract two matrices",
+    description: "Program to subtract two matrices",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a[2][2], b[2][2], diff[2][2], i, j;\n    clrscr();\n    printf(\"Enter first 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&a[i][j]);\n    printf(\"Enter second 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&b[i][j]);\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            diff[i][j] = a[i][j] - b[i][j];\n    printf(\"\\nDifference:\\n\");\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n            printf(\"%d \",diff[i][j]);\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Enter first 2x2 matrix:\n8 6 4 2\nEnter second 2x2 matrix:\n1 2 3 4\n\nDifference:\n7 4\n1 -2"
+},
+83: {
+    title: "Question 83 - Multiply two matrices",
+    description: "Program to multiply two matrices",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int a[2][2], b[2][2], product[2][2], i, j, k;\n    clrscr();\n    printf(\"Enter first 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&a[i][j]);\n    printf(\"Enter second 2x2 matrix:\\n\");\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            scanf(\"%d\",&b[i][j]);\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n        {\n            product[i][j] = 0;\n            for(k = 0; k < 2; k++)\n                product[i][j] += a[i][k] * b[k][j];\n        }\n    }\n    printf(\"\\nProduct:\\n\");\n    for(i = 0; i < 2; i++)\n    {\n        for(j = 0; j < 2; j++)\n            printf(\"%d \",product[i][j]);\n        printf(\"\\n\");\n    }\n    getch();\n}",
+    output: "Enter first 2x2 matrix:\n1 2 3 4\nEnter second 2x2 matrix:\n2 0 1 2\n\nProduct:\n4 4\n10 8"
+},
+84: {
+    title: "Question 84 - Enter and display array",
+    description: "Program to enter array and display all values",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements (max 10): \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n    {\n        scanf(\"%d\",&arr[i]);\n    }\n    printf(\"\\nArray elements: \");\n    for(i = 0; i < n; i++)\n    {\n        printf(\"%d \",arr[i]);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements (max 10): 5\nEnter 5 elements:\n10 20 30 40 50\n\nArray elements: 10 20 30 40 50"
+},
+85: {
+    title: "Question 85 - Print array in reverse",
+    description: "Program to print array in reverse order",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"\\nReverse order: \");\n    for(i = n - 1; i >= 0; i--)\n        printf(\"%d \",arr[i]);\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n1 2 3 4 5\n\nReverse order: 5 4 3 2 1"
+},
+86: {
+    title: "Question 86 - Copy array",
+    description: "Program to copy array into another array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr1[10], arr2[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n    {\n        scanf(\"%d\",&arr1[i]);\n        arr2[i] = arr1[i];\n    }\n    printf(\"\\nCopied array: \");\n    for(i = 0; i < n; i++)\n        printf(\"%d \",arr2[i]);\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n10 20 30 40 50\n\nCopied array: 10 20 30 40 50"
+},
+87: {
+    title: "Question 87 - Copy array in reverse",
+    description: "Program to copy array in reverse order",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr1[10], arr2[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n    {\n        scanf(\"%d\",&arr1[i]);\n        arr2[n-1-i] = arr1[i];\n    }\n    printf(\"\\nReversed copy: \");\n    for(i = 0; i < n; i++)\n        printf(\"%d \",arr2[i]);\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n1 2 3 4 5\n\nReversed copy: 5 4 3 2 1"
+},
+88: {
+    title: "Question 88 - Print even numbers from array",
+    description: "Program to print even numbers from array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"\\nEven numbers: \");\n    for(i = 0; i < n; i++)\n    {\n        if(arr[i] % 2 == 0)\n            printf(\"%d \",arr[i]);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 6\nEnter 6 elements:\n12 5 8 3 10 7\n\nEven numbers: 12 8 10"
+},
+89: {
+    title: "Question 89 - Print positive numbers from array",
+    description: "Program to print positive numbers from array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"\\nPositive numbers: \");\n    for(i = 0; i < n; i++)\n    {\n        if(arr[i] > 0)\n            printf(\"%d \",arr[i]);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n-5 10 -3 8 2\n\nPositive numbers: 10 8 2"
+},
+90: {
+    title: "Question 90 - Square all array values",
+    description: "Program to square all values of array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"\\nSquared values: \");\n    for(i = 0; i < n; i++)\n        printf(\"%d \",arr[i]*arr[i]);\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n2 3 4 5 6\n\nSquared values: 4 9 16 25 36"
+},
+91: {
+    title: "Question 91 - Print odd numbers from array",
+    description: "Program to print odd numbers from array of 5 values",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[5], i;\n    clrscr();\n    printf(\"Enter 5 elements:\\n\");\n    for(i = 0; i < 5; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"\\nOdd numbers: \");\n    for(i = 0; i < 5; i++)\n    {\n        if(arr[i] % 2 != 0)\n            printf(\"%d \",arr[i]);\n    }\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter 5 elements:\n12 7 8 3 10\n\nOdd numbers: 7 3"
+},
+92: {
+    title: "Question 92 - Sum of array elements",
+    description: "Program to add all values of 5 element array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[5], sum = 0, i;\n    clrscr();\n    printf(\"Enter 5 elements:\\n\");\n    for(i = 0; i < 5; i++)\n    {\n        scanf(\"%d\",&arr[i]);\n        sum += arr[i];\n    }\n    printf(\"\\nSum of all elements: %d\\n\",sum);\n    getch();\n}",
+    output: "Enter 5 elements:\n10 20 30 40 50\n\nSum of all elements: 150"
+},
+93: {
+    title: "Question 93 - Search value in array",
+    description: "Program to search a value in array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[5], search, i, found = 0;\n    clrscr();\n    printf(\"Enter 5 elements:\\n\");\n    for(i = 0; i < 5; i++)\n        scanf(\"%d\",&arr[i]);\n    printf(\"Enter value to search: \");\n    scanf(\"%d\",&search);\n    for(i = 0; i < 5; i++)\n    {\n        if(arr[i] == search)\n        {\n            found = 1;\n            break;\n        }\n    }\n    if(found)\n        printf(\"found\\n\");\n    else\n        printf(\"not found\\n\");\n    getch();\n}",
+    output: "Enter 5 elements:\n10 20 30 40 50\nEnter value to search: 30\nfound"
+},
+94: {
+    title: "Question 94 - Sort array in ascending order",
+    description: "Program to sort 5 element array in ascending order",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[5], i, j, temp;\n    clrscr();\n    printf(\"Enter 5 elements:\\n\");\n    for(i = 0; i < 5; i++)\n        scanf(\"%d\",&arr[i]);\n    for(i = 0; i < 4; i++)\n    {\n        for(j = i + 1; j < 5; j++)\n        {\n            if(arr[i] > arr[j])\n            {\n                temp = arr[i];\n                arr[i] = arr[j];\n                arr[j] = temp;\n            }\n        }\n    }\n    printf(\"\\nSorted array: \");\n    for(i = 0; i < 5; i++)\n        printf(\"%d \",arr[i]);\n    printf(\"\\n\");\n    getch();\n}",
+    output: "Enter 5 elements:\n50 20 40 10 30\n\nSorted array: 10 20 30 40 50"
+},
+95: {
+    title: "Question 95 - Find maximum value in array",
+    description: "Program to find maximum value of array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i, max;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    max = arr[0];\n    for(i = 1; i < n; i++)\n    {\n        if(arr[i] > max)\n            max = arr[i];\n    }\n    printf(\"\\nMaximum value: %d\\n\",max);\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n45 23 78 12 56\n\nMaximum value: 78"
+},
+96: {
+    title: "Question 96 - Find minimum value in array",
+    description: "Program to find minimum value of array",
+    code: "#include<stdio.h>\n#include<conio.h>\nvoid main()\n{\n    int arr[10], n, i, min;\n    clrscr();\n    printf(\"Enter number of elements: \");\n    scanf(\"%d\",&n);\n    printf(\"Enter %d elements:\\n\",n);\n    for(i = 0; i < n; i++)\n        scanf(\"%d\",&arr[i]);\n    min = arr[0];\n    for(i = 1; i < n; i++)\n    {\n        if(arr[i] < min)\n            min = arr[i];\n    }\n    printf(\"\\nMinimum value: %d\\n\",min);\n    getch();\n}",
+    output: "Enter number of elements: 5\nEnter 5 elements:\n45 23 78 12 56\n\nMinimum value: 12"
+},
+97: {
+    title: "Question 97 - Convert string to uppercase",
+    description: "Program to convert string to uppercase",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<string.h>\nvoid main()\n{\n    char str[100];\n    int i;\n    clrscr();\n    printf(\"Enter a string: \");\n    gets(str);\n    strupr(str);\n    printf(\"Uppercase: %s\\n\",str);\n    getch();\n}",
+    output: "Enter a string: hello world\nUppercase: HELLO WORLD"
+},
+98: {
+    title: "Question 98 - Convert string to lowercase",
+    description: "Program to convert string to lowercase",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<string.h>\nvoid main()\n{\n    char str[100];\n    clrscr();\n    printf(\"Enter a string: \");\n    gets(str);\n    strlwr(str);\n    printf(\"Lowercase: %s\\n\",str);\n    getch();\n}",
+    output: "Enter a string: HELLO WORLD\nLowercase: hello world"
+},
+99: {
+    title: "Question 99 - String length",
+    description: "Program to find length of string",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<string.h>\nvoid main()\n{\n    char str[100];\n    int len;\n    clrscr();\n    printf(\"Enter a string: \");\n    gets(str);\n    len = strlen(str);\n    printf(\"Length of string: %d\\n\",len);\n    getch();\n}",
+    output: "Enter a string: Programming\nLength of string: 11"
+},
+100: {
+    title: "Question 100 - Student record using structure",
+    description: "Program to enter student data with roll no, name, class and marks",
+    code: "#include<stdio.h>\n#include<conio.h>\nstruct Student\n{\n    int rollno;\n    char name[50];\n    char class[20];\n    float marks[5];\n};\nvoid main()\n{\n    struct Student s;\n    int i;\n    float total = 0;\n    clrscr();\n    printf(\"Enter roll number: \");\n    scanf(\"%d\",&s.rollno);\n    printf(\"Enter name: \");\n    scanf(\"%s\",s.name);\n    printf(\"Enter class: \");\n    scanf(\"%s\",s.class);\n    printf(\"Enter marks of 5 subjects:\\n\");\n    for(i = 0; i < 5; i++)\n    {\n        printf(\"Subject %d: \",i+1);\n        scanf(\"%f\",&s.marks[i]);\n        total += s.marks[i];\n    }\n    printf(\"\\n--- Student Record ---\\n\");\n    printf(\"Roll No: %d\\n\",s.rollno);\n    printf(\"Name: %s\\n\",s.name);\n    printf(\"Class: %s\\n\",s.class);\n    printf(\"Total Marks: %.2f\\n\",total);\n    printf(\"Average: %.2f\\n\",total/5);\n    getch();\n}",
+    output: "Enter roll number: 101\nEnter name: John\nEnter class: 12th\nEnter marks of 5 subjects:\nSubject 1: 85\n...\nTotal Marks: 425.00\nAverage: 85.00"
+},
+101: {
+    title: "Question 101 - Employee structure tabular display",
+    description: "Program to store 50 employee records and print in tabular form",
+    code: "#include<stdio.h>\n#include<conio.h>\nstruct Employee\n{\n    int empID;\n    char name[50];\n    char designation[50];\n};\nvoid main()\n{\n    struct Employee emp[50];\n    int n, i;\n    clrscr();\n    printf(\"Enter number of employees (max 50): \");\n    scanf(\"%d\",&n);\n    for(i = 0; i < n; i++)\n    {\n        printf(\"\\nEmployee %d:\\n\",i+1);\n        printf(\"Enter ID: \");\n        scanf(\"%d\",&emp[i].empID);\n        printf(\"Enter Name: \");\n        scanf(\"%s\",emp[i].name);\n        printf(\"Enter Designation: \");\n        scanf(\"%s\",emp[i].designation);\n    }\n    printf(\"\\n========================================\\n\");\n    printf(\"%-10s %-20s %-20s\\n\",\"EMP ID\",\"NAME\",\"DESIGNATION\");\n    printf(\"========================================\\n\");\n    for(i = 0; i < n; i++)\n    {\n        printf(\"%-10d %-20s %-20s\\n\",emp[i].empID,emp[i].name,emp[i].designation);\n    }\n    printf(\"========================================\\n\");\n    getch();\n}",
+    output: "Enter number of employees (max 50): 3\n\nEmployee 1:\nEnter ID: 101\nEnter Name: John\nEnter Designation: Manager\n\n========================================\nEMP ID     NAME                 DESIGNATION\n========================================\n101        John                 Manager\n102        Sarah                Developer\n103        Mike                 Analyst\n========================================"
+},
+102: {
+    title: "Question 102 - Employee structure print names only",
+    description: "Program to store 50 employees and print only names",
+    code: "#include<stdio.h>\n#include<conio.h>\nstruct Employee\n{\n    int empID;\n    char name[50];\n    char designation[50];\n};\nvoid main()\n{\n    struct Employee emp[50];\n    int n, i;\n    clrscr();\n    printf(\"Enter number of employees (max 50): \");\n    scanf(\"%d\",&n);\n    for(i = 0; i < n; i++)\n    {\n        printf(\"\\nEmployee %d:\\n\",i+1);\n        printf(\"Enter ID: \");\n        scanf(\"%d\",&emp[i].empID);\n        printf(\"Enter Name: \");\n        scanf(\"%s\",emp[i].name);\n        printf(\"Enter Designation: \");\n        scanf(\"%s\",emp[i].designation);\n    }\n    printf(\"\\n\\n--- Employee Names ---\\n\");\n    for(i = 0; i < n; i++)\n    {\n        printf(\"%d. %s\\n\",i+1,emp[i].name);\n    }\n    getch();\n}",
+    output: "Enter number of employees (max 50): 3\n\nEmployee 1:\nEnter ID: 101\nEnter Name: John\nEnter Designation: Manager\n\n--- Employee Names ---\n1. John\n2. Sarah\n3. Mike"
+},
+103: {
+    title: "Question 103 - Employee name with ID in tabular form",
+    description: "Program to print name characters with employee ID in tabular form",
+    code: "#include<stdio.h>\n#include<conio.h>\n#include<string.h>\nstruct Employee\n{\n    int empID;\n    char name[50];\n    char designation[50];\n};\nvoid main()\n{\n    struct Employee emp[50];\n    int n, i, j;\n    clrscr();\n    printf(\"Enter number of employees (max 50): \");\n    scanf(\"%d\",&n);\n    for(i = 0; i < n; i++)\n    {\n        printf(\"\\nEmployee %d:\\n\",i+1);\n        printf(\"Enter ID: \");\n        scanf(\"%d\",&emp[i].empID);\n        printf(\"Enter Name: \");\n        scanf(\"%s\",emp[i].name);\n        printf(\"Enter Designation: \");\n        scanf(\"%s\",emp[i].designation);\n    }\n    printf(\"\\n========================================\\n\");\n    printf(\"%-10s %-30s\\n\",\"EMP ID\",\"NAME CHARACTERS\");\n    printf(\"========================================\\n\");\n    for(i = 0; i < n; i++)\n    {\n        printf(\"%-10d \",emp[i].empID);\n        for(j = 0; j < strlen(emp[i].name); j++)\n        {\n            printf(\"%c \",emp[i].name[j]);\n        }\n        printf(\"\\n\");\n    }\n    printf(\"========================================\\n\");\n    getch();\n}",
+    output: "Enter number of employees (max 50): 2\n\nEmployee 1:\nEnter ID: 101\nEnter Name: John\n\n========================================\nEMP ID     NAME CHARACTERS\n========================================\n101        J o h n\n102        S a r a h\n========================================"
+},
+104: {
+    title: "Question 104 - Student details sorted by roll number",
+    description: "Program to enter student details and sort by roll number",
+    code: "#include<stdio.h>\n#include<conio.h>\nstruct Student\n{\n    int roll;\n    char name[50];\n    float fee;\n    char dob[15];\n};\nvoid main()\n{\n    struct Student s[50], temp;\n    int n, i, j;\n    clrscr();\n    printf(\"Enter number of students: \");\n    scanf(\"%d\",&n);\n    for(i = 0; i < n; i++)\n    {\n        printf(\"\\nStudent %d:\\n\",i+1);\n        printf(\"Enter Roll: \");\n        scanf(\"%d\",&s[i].roll);\n        printf(\"Enter Name: \");\n        scanf(\"%s\",s[i].name);\n        printf(\"Enter Fee: \");\n        scanf(\"%f\",&s[i].fee);\n        printf(\"Enter DOB (DD/MM/YYYY): \");\n        scanf(\"%s\",s[i].dob);\n    }\n    for(i = 0; i < n-1; i++)\n    {\n        for(j = i+1; j < n; j++)\n        {\n            if(s[i].roll > s[j].roll)\n            {\n                temp = s[i];\n                s[i] = s[j];\n                s[j] = temp;\n            }\n        }\n    }\n    printf(\"\\n\\n========================================\\n\");\n    printf(\"%-10s %-15s %-10s %-15s\\n\",\"ROLL\",\"NAME\",\"FEE\",\"DOB\");\n    printf(\"========================================\\n\");\n    for(i = 0; i < n; i++)\n    {\n        printf(\"%-10d %-15s %-10.2f %-15s\\n\",s[i].roll,s[i].name,s[i].fee,s[i].dob);\n    }\n    printf(\"========================================\\n\");\n    getch();\n}",
+    output: "Enter number of students: 3\n\nStudent 1:\nEnter Roll: 103\nEnter Name: Mike\nEnter Fee: 5000\nEnter DOB: 15/05/2005\n\n========================================\nROLL       NAME            FEE        DOB\n========================================\n101        John            5000.00    10/01/2005\n102        Sarah           4500.00    20/03/2005\n103        Mike            5000.00    15/05/2005\n========================================"
+},
+
+                    };
+
+        let currentCategory = 'all';
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+           
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            
+            const catInfo = categories[category];
+            document.getElementById('categoryInfo').innerHTML = `
+                <strong>${catInfo.name}</strong>
+                ${catInfo.desc}
+            `;
+
+           
+            generateQuestions();
+        }
+
+        function generateQuestions() {
+            const questionsList = document.getElementById('questionsList');
+            questionsList.innerHTML = '';
+            
+            const [start, end] = categories[currentCategory].range;
+
+            for (let i = start; i <= end; i++) {
+                if (programs[i]) {
+                    const btn = document.createElement('button');
+                    btn.className = 'question-btn';
+                    btn.textContent = `Question ${i}`;
+                    btn.onclick = () => showProgram(i);
+                    questionsList.appendChild(btn);
+                }
+            }
+        }
+
+        function showProgram(questionNum) {
+            const program = programs[questionNum];
+            if (!program) return;
+
+            
+            document.querySelectorAll('.question-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            
+            const contentArea = document.getElementById('contentArea');
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>${program.title}</h2>
+                    <p>${program.description}</p>
+                </div>
+                
+                <div class="section">
+                    <h3>C Program Code</h3>
+                    <div class="code-block">${program.code}</div>
+                </div>
+                
+                <div class="section">
+                    <h3>Output</h3>
+                    <div class="output-block">${program.output}</div>
+                </div>
+            `;
+        }
+
+        
+        window.onload = () => {
+            generateQuestions();
+        };
+    </script>
+</body>
+</html>
